@@ -11,7 +11,7 @@ namespace APIVerve.API.CostofLiving
     public class CostofLivingQueryOptions
     {
         /// <summary>
-        /// State name, state code (e.g., CA, NY), or city name (e.g., Chicago, or Portland, ME).
+        /// State name, state code (e.g., CA, NY), city name (e.g., Chicago, or Portland, ME) or 5-digit ZIP code (e.g., 78701).
         /// </summary>
         [JsonProperty("location")]
         public string Location { get; set; }
