@@ -24,7 +24,9 @@ class ValidationError(CostlivingAPIClientError):
 class CostlivingAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "location": {"type": "string", "required": True}
+        "location": {"type": "string", "required": True},
+        "compare": {"type": "string", "required": False, "maxLength": 100},
+        "salary": {"type": "number", "required": False}
     }
 
     # Format validation patterns
