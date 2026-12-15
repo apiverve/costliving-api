@@ -1,6 +1,6 @@
 # [Cost of Living API](https://apiverve.com/marketplace/costliving?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100. Compare the relative cost of living between two states or cities and calculate salary equivalents for relocation decisions on paid plans.
+Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100, plus Census median rent. Paid plans add median home value, household income and rent-to-income, and compare two states or cities with salary equivalents for relocation decisions.
 
 The Cost of Living API provides a simple, reliable way to integrate cost of living functionality into your applications. Built for developers who need production-ready cost of living capabilities without the complexity of building from scratch.
 
@@ -212,14 +212,31 @@ A real response from the Cost of Living API:
   "error": null,
   "data": {
     "searchedLocation": "California",
-    "region": "west-large",
-    "regionName": "West Large Metros (LA, SF, Seattle, Phoenix, Denver area)",
-    "costIndex": 107,
-    "description": "7% above average",
-    "cpi": 356.993,
-    "usAverageCPI": 334.98,
-    "period": "2026-08",
-    "note": "Cost index is relative to US average (100). Values above 100 indicate higher than average cost of living."
+    "region": "state-CA",
+    "regionName": "California",
+    "areaType": "state",
+    "costIndex": 110.7,
+    "description": "10.7% above average",
+    "components": {
+      "goods": 106.1,
+      "housing": 154.3,
+      "utilities": 158.9,
+      "otherServices": 102.6
+    },
+    "housing": {
+      "medianRent": 2036,
+      "medianHomeValue": 734700,
+      "medianHouseholdIncome": 99122,
+      "rentToIncomePct": 24.6,
+      "acsYear": 2024
+    },
+    "dataYear": 2024,
+    "source": "BEA Regional Price Parities",
+    "cpi": 357.468,
+    "usAverageCPI": 337.511,
+    "period": "2026-10",
+    "cpiRegion": "west-large",
+    "note": "Cost index is a BEA Regional Price Parity: price level relative to the US average (100). Values above 100 indicate higher than average cost of living. cpi and usAverageCPI are Census-region CPI levels, valid for price change over time, not for comparing areas."
   }
 }
 ```

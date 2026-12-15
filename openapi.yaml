@@ -3,9 +3,10 @@ info:
   title: Cost of Living
   description: >-
     Cost of Living is a cost of living API that returns price-level indices for
-    US states and metropolitan areas, with the US average at 100. Compare the
-    relative cost of living between two states or cities and calculate salary
-    equivalents for relocation decisions on paid plans.
+    US states and metropolitan areas, with the US average at 100, plus Census
+    median rent. Paid plans add median home value, household income and
+    rent-to-income, and compare two states or cities with salary equivalents for
+    relocation decisions.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -35,6 +36,25 @@ paths:
             State name, state code (e.g., CA, NY), city name (e.g., Chicago, or
             Portland, ME) or 5-digit ZIP code (e.g., 78701).
           example: California
+        - name: compare
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            A second location to compare against, in the same forms as location.
+            Returns both cost indices, the percent difference and the equivalent
+            salary
+          example: Denver
+        - name: salary
+          in: query
+          schema:
+            type: number
+          required: false
+          description: >-
+            Annual salary in location to convert into its equivalent in the
+            compare location (default 100000)
+          example: 85000
       responses:
         '200':
           description: Successful Response
@@ -57,16 +77,34 @@ paths:
                 error: null
                 data:
                   searchedLocation: California
-                  region: west-large
-                  regionName: West Large Metros (LA, SF, Seattle, Phoenix, Denver area)
-                  costIndex: 107
-                  description: 7% above average
-                  cpi: 356.993
-                  usAverageCPI: 334.98
-                  period: 2026-08
+                  region: state-CA
+                  regionName: California
+                  areaType: state
+                  costIndex: 110.7
+                  description: 10.7% above average
+                  components:
+                    goods: 106.1
+                    housing: 154.3
+                    utilities: 158.9
+                    otherServices: 102.6
+                  housing:
+                    medianRent: 2036
+                    medianHomeValue: 734700
+                    medianHouseholdIncome: 99122
+                    rentToIncomePct: 24.6
+                    acsYear: 2024
+                  dataYear: 2024
+                  source: BEA Regional Price Parities
+                  cpi: 357.468
+                  usAverageCPI: 337.511
+                  period: 2026-10
+                  cpiRegion: west-large
                   note: >-
-                    Cost index is relative to US average (100). Values above 100
-                    indicate higher than average cost of living.
+                    Cost index is a BEA Regional Price Parity: price level
+                    relative to the US average (100). Values above 100 indicate
+                    higher than average cost of living. cpi and usAverageCPI are
+                    Census-region CPI levels, valid for price change over time,
+                    not for comparing areas.
         '401':
           description: Your request was not authorized, or your API Key was invalid
         '404':
