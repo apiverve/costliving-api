@@ -15,7 +15,9 @@ const api = new costlivingAPI({
 
 // Example query
 var query = {
-  location: "California"
+  location: "California",
+  compare: "Denver",
+  salary: 85000
 };
 
 // Make the API request using callback

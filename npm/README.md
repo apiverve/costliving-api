@@ -1,6 +1,6 @@
 # Cost of Living API
 
-Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100. Compare the relative cost of living between two states or cities and calculate salary equivalents for relocation decisions on paid plans.
+Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100, plus Census median rent. Paid plans add median home value, household income and rent-to-income, and compare two states or cities with salary equivalents for relocation decisions.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/costliving.svg)](https://www.npmjs.com/package/@apiverve/costliving)
 
@@ -57,7 +57,9 @@ Using the API is simple. All you have to do is make a request. The API will retu
 
 ```javascript
 var query = {
-  location: "California"
+  location: "California",
+  compare: "Denver",
+  salary: 85000
 };
 
 api.execute(query, function (error, data) {
@@ -77,7 +79,9 @@ You can also use promises to make requests. The API returns a promise that you c
 
 ```javascript
 var query = {
-  location: "California"
+  location: "California",
+  compare: "Denver",
+  salary: 85000
 };
 
 api.execute(query)
@@ -98,7 +102,9 @@ You can also use async/await to make requests. The API returns a promise that yo
 ```javascript
 async function makeRequest() {
     var query = {
-  location: "California"
+  location: "California",
+  compare: "Denver",
+  salary: 85000
 };
 
     try {
@@ -120,14 +126,31 @@ async function makeRequest() {
   "error": null,
   "data": {
     "searchedLocation": "California",
-    "region": "west-large",
-    "regionName": "West Large Metros (LA, SF, Seattle, Phoenix, Denver area)",
-    "costIndex": 107,
-    "description": "7% above average",
-    "cpi": 356.993,
-    "usAverageCPI": 334.98,
-    "period": "2026-08",
-    "note": "Cost index is relative to US average (100). Values above 100 indicate higher than average cost of living."
+    "region": "state-CA",
+    "regionName": "California",
+    "areaType": "state",
+    "costIndex": 110.7,
+    "description": "10.7% above average",
+    "components": {
+      "goods": 106.1,
+      "housing": 154.3,
+      "utilities": 158.9,
+      "otherServices": 102.6
+    },
+    "housing": {
+      "medianRent": 2036,
+      "medianHomeValue": 734700,
+      "medianHouseholdIncome": 99122,
+      "rentToIncomePct": 24.6,
+      "acsYear": 2024
+    },
+    "dataYear": 2024,
+    "source": "BEA Regional Price Parities",
+    "cpi": 357.468,
+    "usAverageCPI": 337.511,
+    "period": "2026-10",
+    "cpiRegion": "west-large",
+    "note": "Cost index is a BEA Regional Price Parity: price level relative to the US average (100). Values above 100 indicate higher than average cost of living. cpi and usAverageCPI are Census-region CPI levels, valid for price change over time, not for comparing areas."
   }
 }
 ```

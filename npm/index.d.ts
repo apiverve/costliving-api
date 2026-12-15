@@ -28,12 +28,33 @@ declare module '@apiverve/costliving' {
       searchedLocation: null | string;
       region:           null | string;
       regionName:       null | string;
+      areaType:         null | string;
       costIndex:        number | null;
       description:      null | string;
+      components:       Components;
+      housing:          Housing;
+      dataYear:         number | null;
+      source:           null | string;
       cpi:              number | null;
       usAverageCPI:     number | null;
       period:           null | string;
+      cpiRegion:        null | string;
       note:             null | string;
+  }
+  
+  interface Components {
+      goods:         number | null;
+      housing:       number | null;
+      utilities:     number | null;
+      otherServices: number | null;
+  }
+  
+  interface Housing {
+      medianRent:            number | null;
+      medianHomeValue:       number | null;
+      medianHouseholdIncome: number | null;
+      rentToIncomePct:       number | null;
+      acsYear:               number | null;
   }
 
   export default class costlivingWrapper {
