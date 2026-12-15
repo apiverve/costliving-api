@@ -41,11 +41,26 @@ namespace APIVerve.API.CostofLiving
         [JsonProperty("regionName")]
         public string RegionName { get; set; }
 
+        [JsonProperty("areaType")]
+        public string AreaType { get; set; }
+
         [JsonProperty("costIndex")]
-        public long? CostIndex { get; set; }
+        public double? CostIndex { get; set; }
 
         [JsonProperty("description")]
         public string Description { get; set; }
+
+        [JsonProperty("components")]
+        public Components Components { get; set; }
+
+        [JsonProperty("housing")]
+        public Housing Housing { get; set; }
+
+        [JsonProperty("dataYear")]
+        public long? DataYear { get; set; }
+
+        [JsonProperty("source")]
+        public string Source { get; set; }
 
         [JsonProperty("cpi")]
         public double? Cpi { get; set; }
@@ -56,8 +71,44 @@ namespace APIVerve.API.CostofLiving
         [JsonProperty("period")]
         public string Period { get; set; }
 
+        [JsonProperty("cpiRegion")]
+        public string CpiRegion { get; set; }
+
         [JsonProperty("note")]
         public string Note { get; set; }
+    }
+
+    public partial class Components
+    {
+        [JsonProperty("goods")]
+        public double? Goods { get; set; }
+
+        [JsonProperty("housing")]
+        public double? Housing { get; set; }
+
+        [JsonProperty("utilities")]
+        public double? Utilities { get; set; }
+
+        [JsonProperty("otherServices")]
+        public double? OtherServices { get; set; }
+    }
+
+    public partial class Housing
+    {
+        [JsonProperty("medianRent")]
+        public long? MedianRent { get; set; }
+
+        [JsonProperty("medianHomeValue")]
+        public long? MedianHomeValue { get; set; }
+
+        [JsonProperty("medianHouseholdIncome")]
+        public long? MedianHouseholdIncome { get; set; }
+
+        [JsonProperty("rentToIncomePct")]
+        public double? RentToIncomePct { get; set; }
+
+        [JsonProperty("acsYear")]
+        public long? AcsYear { get; set; }
     }
 
     public partial class Premium

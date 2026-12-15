@@ -1,7 +1,7 @@
 Cost of Living API
 ============
 
-Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100. Compare the relative cost of living between two states or cities and calculate salary equivalents for relocation decisions on paid plans.
+Cost of Living is a cost of living API that returns price-level indices for US states and metropolitan areas, with the US average at 100, plus Census median rent. Paid plans add median home value, household income and rent-to-income, and compare two states or cities with salary equivalents for relocation decisions.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.CostofLiving.svg)](https://www.nuget.org/packages/APIVerve.API.CostofLiving)
@@ -60,7 +60,9 @@ class Program
         var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CostofLivingQueryOptions {
-            Location = "California"
+            Location = "California",
+            Compare = "Denver",
+            Salary = 85000
         };
 
         // Make the API call
@@ -124,7 +126,9 @@ public class Example
         var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CostofLivingQueryOptions {
-            Location = "California"
+            Location = "California",
+            Compare = "Denver",
+            Salary = 85000
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -156,7 +160,9 @@ public class Example
         var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CostofLivingQueryOptions {
-            Location = "California"
+            Location = "California",
+            Compare = "Denver",
+            Salary = 85000
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -193,7 +199,9 @@ public class Example
         var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new CostofLivingQueryOptions {
-            Location = "California"
+            Location = "California",
+            Compare = "Denver",
+            Salary = 85000
         };
 
         try
@@ -249,7 +257,9 @@ public class Example
         apiClient.SetRetryDelay(2000);     // Wait 2 seconds between retries
 
         var queryOptions = new CostofLivingQueryOptions {
-            Location = "California"
+            Location = "California",
+            Compare = "Denver",
+            Salary = 85000
         };
 
         try
@@ -290,7 +300,9 @@ apiClient.AddCustomHeader("X-Custom-Header", "custom-value");
 apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new CostofLivingQueryOptions {
-    Location = "California"
+    Location = "California",
+    Compare = "Denver",
+    Salary = 85000
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -316,7 +328,9 @@ apiClient.SetLogger(message =>
 });
 
 var queryOptions = new CostofLivingQueryOptions {
-    Location = "California"
+    Location = "California",
+    Compare = "Denver",
+    Salary = 85000
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -334,7 +348,9 @@ apiClient.SetMaxRetries(3);           // Retry up to 3 times (default: 0, max: 3
 apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (default: 1000ms)
 
 var queryOptions = new CostofLivingQueryOptions {
-    Location = "California"
+    Location = "California",
+    Compare = "Denver",
+    Salary = 85000
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -346,7 +362,9 @@ The API client implements `IDisposable` for proper resource cleanup:
 
 ```csharp
 var queryOptions = new CostofLivingQueryOptions {
-    Location = "California"
+    Location = "California",
+    Compare = "Denver",
+    Salary = 85000
 };
 
 using (var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]"))
@@ -367,14 +385,31 @@ using (var apiClient = new CostofLivingAPIClient("[YOUR_API_KEY]"))
   "error": null,
   "data": {
     "searchedLocation": "California",
-    "region": "west-large",
-    "regionName": "West Large Metros (LA, SF, Seattle, Phoenix, Denver area)",
-    "costIndex": 107,
-    "description": "7% above average",
-    "cpi": 356.993,
-    "usAverageCPI": 334.98,
-    "period": "2026-08",
-    "note": "Cost index is relative to US average (100). Values above 100 indicate higher than average cost of living."
+    "region": "state-CA",
+    "regionName": "California",
+    "areaType": "state",
+    "costIndex": 110.7,
+    "description": "10.7% above average",
+    "components": {
+      "goods": 106.1,
+      "housing": 154.3,
+      "utilities": 158.9,
+      "otherServices": 102.6
+    },
+    "housing": {
+      "medianRent": 2036,
+      "medianHomeValue": 734700,
+      "medianHouseholdIncome": 99122,
+      "rentToIncomePct": 24.6,
+      "acsYear": 2024
+    },
+    "dataYear": 2024,
+    "source": "BEA Regional Price Parities",
+    "cpi": 357.468,
+    "usAverageCPI": 337.511,
+    "period": "2026-10",
+    "cpiRegion": "west-large",
+    "note": "Cost index is a BEA Regional Price Parity: price level relative to the US average (100). Values above 100 indicate higher than average cost of living. cpi and usAverageCPI are Census-region CPI levels, valid for price change over time, not for comparing areas."
   }
 }
 ```

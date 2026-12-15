@@ -67,7 +67,9 @@ namespace APIVerve.API.CostofLiving
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "location", new ValidationRule { Type = "string", Required = true } }
+            { "location", new ValidationRule { Type = "string", Required = true } },
+            { "compare", new ValidationRule { Type = "string", Required = false, MaxLength = 100 } },
+            { "salary", new ValidationRule { Type = "number", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>
