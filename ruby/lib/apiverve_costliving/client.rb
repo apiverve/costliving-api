@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Costliving::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ location: "California" })
+    #   response = client.execute({ location: "California", compare: "Denver", salary: 85000 })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/costliving?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'location' => { type: 'string', required: true } }
+      VALIDATION_RULES = { 'location' => { type: 'string', required: true }, 'compare' => { type: 'string', required: false, max_length: 100 }, 'salary' => { type: 'number', required: false } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
