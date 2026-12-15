@@ -50,6 +50,8 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [location] (required) - State name, state code (e.g., CA, NY), city name (e.g., Chicago, or Portland, ME) or 5-digit ZIP code (e.g., 78701).
+/// * [compare] - A second location to compare against, in the same forms as location. Returns both cost indices, the percent difference and the equivalent salary [maxLength: 100]
+/// * [salary] - Annual salary in location to convert into its equivalent in the compare location (default 100000)
 class CostlivingClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +60,8 @@ class CostlivingClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'location': ValidationRule(type: 'string', required: true),
+    'compare': ValidationRule(type: 'string', required: false, maxLength: 100),
+    'salary': ValidationRule(type: 'number', required: false),
   };
 
   CostlivingClient(this.apiKey, {
