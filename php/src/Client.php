@@ -15,7 +15,7 @@ use APIVerve\Costliving\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['location' => 'California']);
+ * $response = $client->execute(['location' => 'California', 'compare' => 'Denver', 'salary' => 85000]);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,9 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'location' => ['type' => 'string', 'required' => true]
+        'location' => ['type' => 'string', 'required' => true],
+        'compare' => ['type' => 'string', 'required' => false, 'maxLength' => 100],
+        'salary' => ['type' => 'number', 'required' => false]
     ];
 
     /**
